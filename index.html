@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shamika Kadav – Salesforce Developer</title>
+<meta name="claude:search" content="Personal portfolio of Shamika Kadav, a Salesforce developer in Pune working with Apex, LWC, Flows and Agentforce. Liquid glass design with colour orbs that follow the cursor and shift as you scroll. Visitors can ask a question box about her work and explore each skill with the work behind it.">
+<meta name="description" content="Shamika Kadav, Salesforce Developer in Pune. Apex, LWC, Flows, Agentforce, CI/CD and AI-enabled Salesforce solutions.">
+<meta property="og:title" content="Shamika Kadav | Salesforce Developer">
+<meta property="og:description" content="Salesforce Developer in Pune. Apex, LWC, Flows, Agentforce and release management.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0fb;--ink:#14172e;--muted:#565d7e;--glass:rgba(255,255,255,.45);--gline:rgba(255,255,255,.75);--gshadow:rgba(60,70,140,.18);--accent:#4a45e8;--aink:#fff;--orb:1.15;--chip:rgba(255,255,255,.55);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121214;--ink:#f3f3f5;--muted:#a3a3ae;--glass:rgba(255,255,255,.06);--gline:rgba(255,255,255,.13);--gshadow:rgba(0,0,0,.5);--accent:#c6bfff;--aink:#121214;--orb:.7;--chip:rgba(255,255,255,.07)}}
+:root[data-theme="dark"]{--bg:#121214;--ink:#f3f3f5;--muted:#a3a3ae;--glass:rgba(255,255,255,.06);--gline:rgba(255,255,255,.13);--gshadow:rgba(0,0,0,.5);--accent:#c6bfff;--aink:#121214;--orb:.7;--chip:rgba(255,255,255,.07)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:ui-serif,"New York",Newsreader,Georgia,serif;font-weight:500;margin:0;line-height:1.12}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+#orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;left:0;top:0;width:46vmax;height:46vmax;margin:-23vmax 0 0 -23vmax;border-radius:50%;filter:blur(80px);opacity:calc(var(--orb)*.55);will-change:transform}
+.orb:nth-child(5){width:20vmax;height:20vmax;margin:-10vmax 0 0 -10vmax;filter:blur(50px)}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 22px}
+.glass{position:relative;background:var(--glass);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border:1px solid var(--gline);border-radius:26px;box-shadow:0 18px 50px -18px var(--gshadow),inset 0 1px 0 rgba(255,255,255,.35);overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,-40%),rgba(255,255,255,.28),transparent 70%);opacity:.9}
+.glass>*{position:relative}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+header b{font-weight:500;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+nav{display:flex;gap:6px;align-items:center;font-size:15px}
+nav a,#theme{text-decoration:none;color:var(--ink);padding:7px 14px;border-radius:99px}
+nav a:hover{background:var(--chip)}
+#theme{background:var(--chip);border:1px solid var(--gline);font:inherit;font-size:14px;cursor:pointer}
+.hero{padding:70px 0 30px}
+.hero h1{font-size:clamp(40px,7.4vw,78px);font-weight:500;letter-spacing:-.025em;line-height:1.04}
+.hero h1 span{display:block}
+.hero p{max-width:34em;color:var(--muted);font-size:19px;margin:26px 0 0}
+.status{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:99px;margin-bottom:26px;font-size:14.5px}
+.status i{width:8px;height:8px;border-radius:50%;background:#2fd6a0;box-shadow:0 0 12px #2fd6a0}
+.ask{margin-top:34px;padding:20px}
+.row{display:flex;gap:10px}
+input{flex:1;min-width:0;background:var(--chip);border:1px solid var(--gline);border-radius:14px;padding:13px 16px;color:var(--ink);font:inherit;font-size:16px}
+input::placeholder{color:var(--muted)}
+.go{background:var(--accent);color:var(--aink);border:0;border-radius:14px;padding:0 22px;font:inherit;font-weight:600;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--chip);color:var(--ink);border:1px solid var(--gline);border-radius:99px;padding:7px 15px;font:inherit;font-size:14.5px;cursor:pointer;transition:background .2s,transform .2s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--aink);border-color:var(--accent)}
+#answer{margin-top:16px;padding-top:14px;border-top:1px solid var(--gline);min-height:3.4em;white-space:pre-wrap}
+#answer.empty{color:var(--muted)}
+.caret::after{content:"";display:inline-block;width:7px;height:1.05em;background:var(--accent);margin-left:2px;vertical-align:-3px;animation:b 1s steps(2) infinite}
+@keyframes b{50%{opacity:0}}
+section{padding:60px 0 6px}
+section>h2{font-size:clamp(26px,4vw,34px);letter-spacing:-.015em}
+section>p.sub{color:var(--muted);margin:10px 0 24px;max-width:36em}
+.explorer{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{text-align:left;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--ink);border:1px solid var(--gline);border-radius:16px;padding:13px 16px;font:inherit;font-weight:600;cursor:pointer;transition:transform .2s,background .2s}
+.tab:hover{transform:translateX(4px)}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--aink);border-color:var(--accent)}
+.panel{padding:26px}
+.panel h3{font-size:21px;letter-spacing:-.01em;margin-bottom:6px}
+.panel .lead{color:var(--muted);margin:0 0 18px}
+.work{margin:0 0 12px;padding:14px 16px;border-radius:16px;background:var(--chip);border:1px solid var(--gline)}
+.work b{display:block;font-weight:600;margin-bottom:2px}
+.work span{color:var(--muted);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:13.5px;border:1px solid var(--gline);border-radius:99px;padding:2px 11px;color:var(--muted)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{padding:22px}
+.card h3{font-size:21px;margin-bottom:8px;letter-spacing:-.01em}
+.card p,.card li{color:var(--muted);margin:0;font-size:15.5px}
+.card ul{margin:0;padding-left:18px}
+.contact{padding:60px 0 36px}
+.contact .glass{padding:clamp(22px,4vw,32px)}
+.contact h2{font-size:clamp(22px,3.6vw,28px);letter-spacing:-.01em;max-width:22em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{text-decoration:none;padding:9px 18px;font-size:15px;border-radius:12px;font-weight:600;border:1px solid var(--gline);background:var(--chip)}
+.btn.p{background:var(--accent);color:var(--aink);border-color:var(--accent)}
+footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:14.5px;padding:0 0 30px}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:8px}
+.stat{padding:16px 18px;border-radius:20px}
+.stat b{display:block;font:500 28px/1.1 ui-serif,"New York",Newsreader,Georgia,serif;letter-spacing:-.01em}
+.stat span{color:var(--muted);font-size:14.5px;line-height:1.4;display:block;margin-top:4px}
+.skstat{display:inline-flex;gap:8px;align-items:baseline;margin:0 0 16px;padding:7px 14px;border-radius:99px;background:var(--chip);border:1px solid var(--gline);font-size:15px}.skstat b{font-weight:600}.skstat span{color:var(--muted)}
+.steps{padding:26px}
+.stepbar{display:flex;gap:6px;margin-bottom:22px}
+.stepbar button{flex:1;height:8px;border:0;border-radius:99px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--gline);cursor:pointer;padding:0}
+.stepbar button.done,.stepbar button[aria-current="true"]{background:var(--accent);box-shadow:none}
+.step-n{color:var(--muted);font-size:14.5px;margin-bottom:6px}
+.step-out{margin-top:16px;padding:12px 16px;border-radius:14px;background:var(--chip);border:1px solid var(--gline);font-size:15.5px}
+.nav2{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.nav2 button{background:var(--chip);color:var(--ink);border:1px solid var(--gline);border-radius:12px;padding:9px 18px;font:inherit;font-size:15px;cursor:pointer}
+.nav2 button.p{background:var(--accent);color:var(--aink);border-color:var(--accent)}
+.nav2 button:disabled{opacity:.4;cursor:default}
+.tk{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tkc{padding:7px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--gline);font-size:15px;transition:opacity .25s,transform .25s}
+.tkc.off{opacity:.18;transform:scale(.96)}
+button.btn{font-family:inherit;color:inherit;cursor:pointer}
+dialog{border:0;padding:0;background:transparent;color:var(--ink);width:min(620px,92vw);max-height:86vh;overflow:auto}
+dialog::backdrop{background:rgba(10,10,20,.4);backdrop-filter:blur(6px)}
+.rs{padding:28px;background:var(--bg);border:1px solid var(--gline);border-radius:26px}
+.rs h4{font:500 17px/1.3 ui-serif,"New York",Newsreader,Georgia,serif;margin:20px 0 6px}
+.rs p,.rs li{color:var(--muted);font-size:15.5px;margin:0}.rs ul{margin:0;padding-left:18px}
+.flow{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start;margin-top:16px}
+.fl{display:flex;flex-direction:column;gap:0}
+.fn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--gline);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:15.5px;transition:background .2s}
+.fn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fn i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;background:var(--chip);border:1px solid var(--gline)}
+.fn[aria-pressed="true"]{background:var(--accent);color:var(--aink);border-color:var(--accent)}
+.fn[aria-pressed="true"] i{background:rgba(255,255,255,.25);border-color:transparent}
+.fc{width:2px;height:12px;margin:0 0 0 26px;background:var(--gline)}
+.fd{padding:24px;position:sticky;top:20px}
+.fd h3{font-size:21px;margin-bottom:8px;letter-spacing:-.01em}
+.fd p{margin:0;color:var(--muted)}
+.learn{display:inline-block;margin-top:14px;padding:7px 16px;border-radius:99px;font-size:14.5px;color:var(--muted)}
+@media (max-width:720px){.flow{grid-template-columns:1fr}.fd{position:static}}
+@media (max-width:720px){.explorer{grid-template-columns:1fr}.tabs{flex-direction:row;overflow-x:auto;padding-bottom:4px}.tab{white-space:nowrap}.tab:hover{transform:none}nav a{display:none}.hero{padding-top:36px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="orbs" aria-hidden="true"><div class="orb"></div><div class="orb"></div><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<div class="wrap">
+<header>
+  <b id="clock">Pune</b>
+  <nav><a href="#skills">Skills</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Toggle light or dark theme">Theme</button></nav>
+</header>
+<main>
+<div class="hero">
+  <div class="status glass"><i></i>Salesforce Developer</div>
+  <h1>Shamika Kadav</h1>
+  <p>I design and build Salesforce solutions that streamline business processes, with a growing focus on AI. Two years of enterprise delivery across Service and Experience Cloud, from requirement analysis to production release.</p>
+  <div class="ask glass">
+    <div class="row"><input id="q" type="text" placeholder="Ask me anything about my work" aria-label="Your question" autocomplete="off"><button class="go" id="go" type="button">Ask</button></div>
+    <div class="chips" id="sugg"></div>
+    <div id="answer" class="empty" aria-live="polite">Pick a question or type your own. Answers come straight from my resume.</div>
+  </div>
+</div>
+
+<div class="glance">
+  <div class="stat glass"><b>2 years</b><span>Enterprise Salesforce delivery</span></div>
+  <div class="stat glass"><b>90%+</b><span>Apex test coverage</span></div>
+  <div class="stat glass"><b>3</b><span>Environments per release: Dev, UAT, Prod</span></div>
+  <div class="stat glass"><b>4</b><span>Salesforce certifications</span></div>
+  <div class="stat glass"><b>1</b><span>Published research paper</span></div>
+</div>
+<div class="learn glass">Currently learning: Salesforce Headless 360 and MCP</div>
+
+<section id="skills">
+  <h2>Skills, and the work behind them</h2>
+  <p class="sub">Pick a skill to see what I've actually done with it.</p>
+  <div class="explorer">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Skills"></div>
+    <div class="panel glass" id="panel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section id="case">
+  <h2>Case study: AI document review</h2>
+  <p class="sub">A Service Cloud feature that reads supporting documents with AI and helps decide how each case is handled.</p>
+  <div class="three">
+    <div class="card glass"><h3>The problem</h3><p>Requests arrived by email with supporting documents, and every one was checked manually: do the details match, is the authorisation valid, does the signature agree.</p></div>
+    <div class="card glass"><h3>What I built</h3><p>A Lightning Web Component backed by Apex that guides the user through the form and upload, then shows AI-extracted results with confidence scores in one view.</p></div>
+    <div class="card glass"><h3>The outcome</h3><p>Replaced a fully manual check. Reviewers now see everything on one screen, and business rules route each case to automatic or manual processing.</p><div class="skstat" style="margin:14px 0 0"><b>8 to 10 hours</b><span>of manual build effort saved</span></div></div>
+  </div>
+  <div class="flow">
+    <div class="fl" id="fl" role="group" aria-label="Flow steps"></div>
+    <div class="fd glass" id="fd" aria-live="polite"></div>
+  </div>
+  <div class="tags" style="margin-top:16px"><span class="tag">LWC</span><span class="tag">Apex</span><span class="tag">Email-to-Case</span><span class="tag">Agentforce</span><span class="tag">Einstein</span><span class="tag">LLM prompt engineering</span></div>
+</section>
+
+<section id="process">
+  <h2>How I work</h2>
+  <p class="sub">The same six steps on every build.</p>
+  <div class="steps glass">
+    <div class="stepbar" id="sbar"></div>
+    <div id="sbody" aria-live="polite"></div>
+    <div class="nav2"><button id="sprev" type="button">Back</button><button class="p" id="snext" type="button">Next step</button></div>
+  </div>
+</section>
+
+<section id="toolkit">
+  <h2>Toolkit</h2>
+  <p class="sub">Everything in one place. Filter by area.</p>
+  <div class="chips" id="tkf"></div>
+  <div class="tk" id="tkgrid"></div>
+</section>
+
+<section id="about">
+  <h2>Beyond Salesforce</h2>
+  <p class="sub">Research, credentials and where I studied.</p>
+  <div class="three">
+    <div class="card glass"><h3>Research</h3><p>Early Detection of Diabetic Retinopathy using Machine Learning. A CNN trained on 11,208 EyePACS fundus images to classify three stages. Published in IJIRT, Volume 10, Issue 12, May 2024.</p></div>
+    <div class="card glass"><h3>Certifications</h3><ul><li>Salesforce AI Associate</li><li>Salesforce Agentforce Specialist</li><li>Salesforce Platform Developer I</li><li>Salesforce Administrator</li></ul></div>
+    <div class="card glass"><h3>Education</h3><p>B.Tech in Electronics and Computer Engineering, MIT ADT University, Pune. CGPA 8.15. July 2020 to June 2024.</p></div>
+  </div>
+</section>
+
+<div class="contact" id="contact"><div class="glass">
+  <h2>Let's talk about your next Salesforce build.</h2>
+  <div class="btns">
+    <a class="btn p" href="mailto:shamikadav@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/shamika-kadav-765194245" target="_blank" rel="noopener">LinkedIn</a>
+    <button class="btn" id="rbtn" type="button">Résumé</button>
+  </div>
+</div></div>
+</main>
+</div>
+<footer>Shamika Kadav, Pune, India</footer>
+<dialog id="rs"><div class="rs">
+  <h3 style="font-size:24px">Shamika Kadav</h3>
+  <p>Salesforce Developer, Pune. shamikadav@gmail.com</p>
+  <h4>Capgemini, Sr. Analyst | Senior Software Engineer</h4>
+  <p>Sept 2024 to present</p>
+  <ul style="margin-top:8px"><li>End-to-end Salesforce delivery on Service and Experience Cloud</li><li>LLM-powered document feature built with Agentforce and Einstein</li><li>Release management with Copado and GitLab CI/CD</li><li>Apex test classes with 90%+ coverage, SIT and UAT test cases</li></ul>
+  <h4>Education</h4><p>B.Tech, Electronics and Computer Engineering, MIT ADT University. CGPA 8.15.</p>
+  <h4>Certifications</h4><p>AI Associate, Agentforce Specialist, Platform Developer I, Administrator</p>
+  <div class="btns"><a class="btn p" href="Shamika_Kadav_Resume.pdf" download id="rdl">Download PDF</a><button class="btn" id="rclose" type="button">Close</button></div>
+</div></dialog>
+<script>
+var $=function(s){return document.querySelector(s)};
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* theme */
+$("#theme").onclick=function(){
+  var r=document.documentElement,c=r.getAttribute("data-theme");
+  if(!c)c=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  r.setAttribute("data-theme",c==="dark"?"light":"dark");
+};
+
+/* colour orbs: each follows the pointer with its own lag, hue shifts and orbs get pushed with scroll */
+var orbs=[].slice.call(document.querySelectorAll(".orb"));
+var cfg=[{e:.12,h:235,dx:0,dy:0},{e:.07,h:290,dx:-90,dy:70},{e:.045,h:190,dx:110,dy:-60},{e:.025,h:330,dx:-40,dy:130},{e:.2,h:205,dx:0,dy:0}];
+var W=innerWidth,H=innerHeight,tx=W*.6,ty=H*.35,pos=cfg.map(function(){return{x:W*.6,y:H*.35}});
+var sy=scrollY,vel=0,t0=0;
+function point(e){var p=e.touches?e.touches[0]:e;tx=p.clientX;ty=p.clientY}
+addEventListener("pointermove",point,{passive:true});
+addEventListener("touchmove",point,{passive:true});
+addEventListener("resize",function(){W=innerWidth;H=innerHeight});
+function tick(t){
+  var y=scrollY;vel+=(y-sy-vel)*.15;sy=y;
+  var idle=reduce?0:1;
+  orbs.forEach(function(o,i){
+    var c=cfg[i],p=pos[i];
+    var gx=tx+c.dx+Math.sin(t/2600+i*1.7)*40*idle;
+    var gy=ty+c.dy+Math.cos(t/3100+i*2.3)*40*idle-vel*(6+i*4);
+    p.x+=(gx-p.x)*c.e;p.y+=(gy-p.y)*c.e;
+    var hue=(c.h+y*.03)%360;
+    var sc=1+Math.min(Math.abs(vel)/60,.35);
+    o.style.background="radial-gradient(circle at 50% 50%,hsl("+hue+" 88% 70%),hsl("+((hue+40)%360)+" 88% 70% / 0) 70%)";
+    o.style.transform="translate("+p.x+"px,"+p.y+"px) scale("+sc+")";
+  });
+  if(!reduce)requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* liquid highlight inside glass panels */
+document.addEventListener("pointermove",function(e){
+  var g=e.target.closest&&e.target.closest(".glass");
+  if(!g)return;var r=g.getBoundingClientRect();
+  g.style.setProperty("--mx",(e.clientX-r.left)+"px");g.style.setProperty("--my",(e.clientY-r.top)+"px");
+},{passive:true});
+
+/* ask box */
+var QA=[
+ {q:"What do you do?",k:["do","who","about","role","job"],a:"I'm a Salesforce developer at Capgemini in Pune. I work across Service and Experience Cloud with Apex, LWC, Aura and Flows, and I take features from requirement analysis through design, build, testing and deployment."},
+ {q:"What's your most interesting build?",k:["build","proud","project","interesting","best","llm","ai","agentforce"],a:"A new LWC feature that uses Agentforce, Einstein and LLM prompt engineering to extract data from documents, compare it, and show the result to users in a single view."},
+ {q:"Can you own a release?",k:["release","deploy","ci","cd","copado","gitlab","devops","pipeline"],a:"Yes. I own release management for Salesforce deployments: Git-based version control and CI/CD pipelines in Copado and GitLab, promoting changes through Development, UAT and Production."},
+ {q:"How do you debug production issues?",k:["debug","bug","issue","defect","root","fix","troubleshoot"],a:"Debug logs and monitoring tools first, to find the real cause across Apex, Flows and data. If it needs R&D or Engineering, I escalate with clear reproduction steps so a patch can move quickly."},
+ {q:"What's your tech stack?",k:["stack","tech","skill","language","tools","technology"],a:"Apex, LWC, Aura, Visualforce, Flows, SOQL, Platform Events. REST and SOAP integrations, OAuth and SSO. Git, GitLab CI/CD, Copado, JIRA. On the AI side: Agentforce, Einstein and LLM prompt engineering. Also JavaScript, Java, SQL, HTML and CSS."},
+ {q:"Do you write tests?",k:["test","coverage","quality","qa","uat"],a:"Yes. I write and maintain Apex test classes with 90%+ coverage, and I create test plans and SIT/UAT cases across Sales, Service and Experience Cloud."},
+ {q:"Any research or ML background?",k:["research","ml","machine","paper","publish","cnn","retinopathy"],a:"I built a CNN on 11,208 EyePACS fundus images to classify diabetic retinopathy into three stages. It was published in IJIRT, Volume 10, Issue 12, May 2024."},
+ {q:"How do I contact you?",k:["contact","email","reach","hire","connect"],a:"Email shamikadav@gmail.com or use the LinkedIn button at the bottom of this page."}
+];
+var ans=$("#answer"),timer=null;
+function say(t){
+  clearInterval(timer);ans.className="caret";ans.textContent="";
+  if(reduce){ans.className="";ans.textContent=t;return}
+  var i=0;timer=setInterval(function(){ans.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(timer);ans.className=""}},14);
+}
+function ask(text){
+  var s=text.toLowerCase(),best=null,sc=0;
+  QA.forEach(function(x){var n=x.k.reduce(function(a,k){return a+(s.indexOf(k)>-1?1:0)},0);if(n>sc){sc=n;best=x}});
+  say(best?best.a:"I can answer questions about my experience, tech stack, releases, testing, research or how to contact me. Try one of the suggestions above.");
+}
+QA.slice(0,5).forEach(function(x){
+  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=x.q;
+  b.onclick=function(){$("#q").value=x.q;say(x.a)};$("#sugg").appendChild(b);
+});
+$("#go").onclick=function(){var v=$("#q").value.trim();if(v)ask(v)};
+$("#q").addEventListener("keydown",function(e){if(e.key==="Enter"){var v=this.value.trim();if(v)ask(v)}});
+
+/* skills -> work */
+var K=[
+ {n:"Apex and Triggers",l:"Server-side logic for complex business rules.",w:[["Multi-step workflows and case lifecycle","Implemented complex requirements covering workflows, case lifecycle management, partner user activation, record types and validation rules."],["Root-cause fixes","Diagnosed Apex logic errors and data integrity issues with debug logs and monitoring tools."],["Apex tests at 90%+ coverage","Developed and maintained test classes across Sales, Service and Experience Cloud."]],g:["Apex","Triggers","SOQL","Platform Events"]},
+ {n:"LWC, Aura, Visualforce",l:"User interfaces on Service and Experience Cloud.",w:[["LLM-powered document view","Designed, built and deployed an LWC that extracts and compares data from documents and presents the result in a single view."],["End-to-end feature delivery","Owned features from requirement analysis and solution design through testing and deployment."]],g:["LWC","Aura","Visualforce","JavaScript","HTML","CSS"]},
+ {n:"Flows and automation",l:"Declarative automation, kept reliable.",w:[["Custom automation","Built multi-step workflows and custom automation for business processes."],["Flow troubleshooting","Resolved Flow misconfigurations and automation failures across Development, UAT and Production."]],g:["Flows","Validation rules","Record types"]},
+ {n:"Agentforce and LLMs",l:"AI inside the workflow, not bolted on.",w:[["Document extraction and comparison","Used Agentforce, Einstein and LLM prompt engineering to power a new LWC feature for end users."],["Agentforce Specialist and AI Associate","Certified by Salesforce in both."]],g:["Agentforce","Einstein","Prompt engineering","Agentic AI"]},
+ {n:"Integrations and auth",l:"Connecting Salesforce to the outside world.",w:[["REST API integrations","Designed REST API integrations as part of enterprise delivery."],["Secure access","Worked with OAuth and Single Sign-On, plus cross-org integrations, SOAP and Postman for testing."]],g:["REST","SOAP","OAuth","SSO","Postman"]},
+ {n:"CI/CD and releases",l:"Getting changes to production safely.",w:[["Release ownership","Owned Salesforce release management with Git-based version control."],["Promotion pipelines","Ran CI/CD in Copado and GitLab to promote changes across Development, UAT and Production."]],g:["Git","GitLab CI/CD","Copado","JIRA"]},
+ {n:"Data and security",l:"Right data, right people.",w:[["Access control","Managed profiles, roles, permission sets and field-level security."],["Migrations and reporting","Ran data migrations with Data Loader and built reports and dashboards for sales and service KPIs."]],g:["Permission sets","FLS","Data Loader","Reports"]},
+ {n:"Machine learning",l:"Research from my engineering degree.",w:[["Diabetic retinopathy detection","Built a CNN on 11,208 EyePACS fundus images to classify three stages. Published in IJIRT, May 2024."]],g:["CNN","Machine learning"]}
+];
+var KS={0:["90%+","Apex test coverage"],1:["1","LLM-powered LWC feature shipped"],3:["2","Salesforce AI certifications"],5:["3","environments per release: Dev, UAT, Prod"],7:["11,208","fundus images in the dataset"]};
+var tabs=$("#tabs"),panel=$("#panel");
+function show(i){
+  var k=K[i];
+  [].forEach.call(tabs.children,function(b,j){b.setAttribute("aria-selected",j===i)});
+  panel.innerHTML="<h3>"+k.n+"</h3><p class='lead'>"+k.l+"</p>"+(KS[i]?"<div class='skstat'><b>"+KS[i][0]+"</b><span>"+KS[i][1]+"</span></div>":"")+k.w.map(function(w){return"<div class='work'><b>"+w[0]+"</b><span>"+w[1]+"</span></div>"}).join("")+"<div class='tags'>"+k.g.map(function(g){return"<span class='tag'>"+g+"</span>"}).join("")+"</div>";
+}
+K.forEach(function(k,i){
+  var b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.textContent=k.n;
+  b.onclick=function(){show(i)};tabs.appendChild(b);
+});
+show(0);
+/* process stepper */
+var P=[
+ ["Understand the requirement","Work with business stakeholders and product owners to turn CRM requirements into user stories and acceptance criteria.","User stories and acceptance criteria"],
+ ["Design the solution","Pick the right mix of Apex, LWC, Aura, Visualforce and Flows for Service and Experience Cloud, with access control planned from the start.","A solution design the team can review"],
+ ["Build","Implement the logic, interfaces and automation, from case lifecycle workflows and partner user activation to LLM-powered features.","A working feature in Development"],
+ ["Test","Write Apex test classes with 90%+ coverage, then run test plans and SIT and UAT cases.","UAT sign-off"],
+ ["Release","Promote changes through Development, UAT and Production with Git, Copado and GitLab CI/CD.","A release aligned to the requirement"],
+ ["Support and document","Train end users, write runbooks and knowledge articles, and resolve defects within SLA, escalating to R&D with clear reproduction steps when needed.","Trained users and runbooks"]
+];
+var si=0,sbar=$("#sbar");
+P.forEach(function(p,j){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Step "+(j+1)+": "+p[0]);b.onclick=function(){si=j;step()};sbar.appendChild(b)});
+function step(){
+  var p=P[si];
+  $("#sbody").innerHTML="<div class='step-n'>Step "+(si+1)+" of "+P.length+"</div><h3>"+p[0]+"</h3><p style='color:var(--muted);margin:8px 0 0'>"+p[1]+"</p><div class='step-out'><b style='font-weight:600'>Output: </b>"+p[2]+"</div>";
+  [].forEach.call(sbar.children,function(b,j){b.className=j<si?"done":"";b.setAttribute("aria-current",j===si)});
+  $("#sprev").disabled=si===0;$("#snext").textContent=si===P.length-1?"Start over":"Next step";
+}
+$("#sprev").onclick=function(){if(si>0){si--;step()}};
+$("#snext").onclick=function(){si=(si+1)%P.length;step()};
+step();
+
+/* toolkit filter */
+var S={
+ "Salesforce":["Apex","Triggers","LWC","Aura","Visualforce","Flows","SOQL","Platform Events","Service Cloud","Experience Cloud"],
+ "Integrations":["REST","SOAP","Cross-org","OAuth","Single Sign-On","Postman","Data Loader"],
+ "DevOps":["Git","GitLab CI/CD","Copado","JIRA"],
+ "AI":["Agentforce","Einstein","LLM prompt engineering","Agentic AI","Machine learning (CNN)"],
+ "Languages":["Apex","JavaScript","Java","SQL","HTML","CSS"]
+};
+var tm={};Object.keys(S).forEach(function(c){S[c].forEach(function(t){(tm[t]=tm[t]||[]).push(c)})});
+var tg=$("#tkgrid"),tf=$("#tkf");
+Object.keys(tm).forEach(function(t){var d=document.createElement("span");d.className="tkc";d.textContent=t;d.setAttribute("data-c",tm[t].join("|"));tg.appendChild(d)});
+function filt(c,btn){
+  [].forEach.call(tf.children,function(b){b.setAttribute("aria-pressed",b===btn)});
+  [].forEach.call(tg.children,function(d){var on=c==="All"||d.getAttribute("data-c").split("|").indexOf(c)>-1;d.className="tkc"+(on?"":" off")});
+}
+["All"].concat(Object.keys(S)).forEach(function(c,i){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;b.setAttribute("aria-pressed",i===0);b.onclick=function(){filt(c,b)};tf.appendChild(b)});
+
+/* résumé panel */
+var rs=$("#rs");
+$("#rbtn").onclick=function(){if(rs.showModal)rs.showModal();else rs.setAttribute("open","")};
+$("#rclose").onclick=function(){rs.close()};
+rs.addEventListener("click",function(e){if(e.target===rs)rs.close()});
+
+/* case study flow */
+var F=[
+ ["Request arrives","The requester opens the request form sent to them by email, which opens a case in Salesforce.","Email-to-Case"],
+ ["Confidence scores load","As the form opens, Apex loads the AI confidence scores so the interface knows how much to trust each extracted detail.","Apex"],
+ ["Form and upload","The user completes the form and uploads their supporting documents.","LWC"],
+ ["Validate and submit","The component checks the input before anything is saved, then hands the data to Apex.","LWC, Apex"],
+ ["Case and files saved","Apex creates the case form record and stores the uploaded documents against it.","Apex"],
+ ["AI processing","The AI service reads the documents and writes its results back into a custom Salesforce object.","Agentforce, Einstein, LLM prompts"],
+ ["One combined view","The component shows document confidence, the extracted details, match results and a signature comparison on one screen.","LWC"],
+ ["Manual or automatic","Business rules in the component decide whether the case can be processed automatically or needs a person, and update the case to match.","LWC, Apex"]
+];
+var fl=$("#fl");
+function fshow(i){
+  [].forEach.call(fl.querySelectorAll(".fn"),function(b,j){b.setAttribute("aria-pressed",j===i)});
+  var f=F[i];
+  $("#fd").innerHTML="<div class='step-n'>Step "+(i+1)+" of "+F.length+"</div><h3>"+f[0]+"</h3><p>"+f[1]+"</p><div class='tags'><span class='tag'>"+f[2]+"</span></div>";
+}
+F.forEach(function(f,i){
+  if(i){var c=document.createElement("div");c.className="fc";fl.appendChild(c)}
+  var b=document.createElement("button");b.type="button";b.className="fn";b.innerHTML="<i>"+(i+1)+"</i><span>"+f[0]+"</span>";
+  b.onclick=function(){fshow(i)};fl.appendChild(b);
+});
+fshow(0);
+
+var ck=$("#clock");
+function tock(){ck.textContent="Pune, "+new Intl.DateTimeFormat("en-IN",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"}).format(new Date()).toLowerCase()}
+tock();setInterval(tock,30000);
+</script>
+</body>
+</html>
