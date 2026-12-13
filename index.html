@@ -56,6 +56,8 @@ input{flex:1;min-width:0;background:var(--chip);border:1px solid var(--gline);bo
 input::placeholder{color:var(--muted)}
 .go{background:var(--accent);color:var(--aink);border:0;border-radius:14px;padding:0 22px;font:inherit;font-weight:600;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cats .chip{font-weight:600}
+.cats+.chips{margin-top:10px}
 .chip{background:var(--chip);color:var(--ink);border:1px solid var(--gline);border-radius:99px;padding:7px 15px;font:inherit;font-size:14.5px;cursor:pointer;transition:background .2s,transform .2s}
 .chip:hover{transform:translateY(-2px)}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--aink);border-color:var(--accent)}
@@ -157,8 +159,9 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
   <div class="btns" style="margin-top:22px"><a class="btn p" href="mailto:shamikadav@gmail.com">Email me</a><button class="btn rb" type="button">Résumé</button><a class="btn" href="https://www.linkedin.com/in/shamika-kadav-765194245" target="_blank" rel="noopener">LinkedIn</a></div>
   <div class="ask glass">
     <div class="row"><input id="q" type="text" placeholder="Ask me anything" aria-label="Your question" autocomplete="off"><button class="go" id="go" type="button">Ask</button></div>
+    <div class="chips cats" id="cats" role="group" aria-label="Question topics"></div>
     <div class="chips" id="sugg"></div>
-    <div id="answer" class="empty" aria-live="polite">Pick a question or type your own. Answers come straight from my resume.</div>
+    <div id="answer" class="empty" aria-live="polite">Pick a topic and a question, or type your own.</div>
   </div>
 </div>
 
@@ -272,30 +275,54 @@ document.addEventListener("pointermove",function(e){
 
 /* ask box */
 var QA=[
- {q:"What do you do?",k:["do","who","about","role","job"],a:"I'm a Salesforce developer at Capgemini in Pune. I work across Service and Experience Cloud with Apex, LWC, Aura and Flows, and I take features from requirement analysis through design, build, testing and deployment."},
- {q:"What's your most interesting build?",k:["build","proud","project","interesting","best","llm","ai","agentforce"],a:"A new LWC feature that uses Agentforce, Einstein and LLM prompt engineering to extract data from documents, compare it, and show the result to users in a single view."},
- {q:"Can you own a release?",k:["release","deploy","ci","cd","copado","gitlab","devops","pipeline"],a:"Yes. I own release management for Salesforce deployments: Git-based version control and CI/CD pipelines in Copado and GitLab, promoting changes through Development, UAT and Production."},
- {q:"How do you debug production issues?",k:["debug","bug","issue","defect","root","fix","troubleshoot"],a:"Debug logs and monitoring tools first, to find the real cause across Apex, Flows and data. If it needs R&D or Engineering, I escalate with clear reproduction steps so a patch can move quickly."},
- {q:"What's your tech stack?",k:["stack","tech","skill","language","tools","technology"],a:"Apex, LWC, Aura, Visualforce, Flows, SOQL, Platform Events. REST and SOAP integrations, OAuth and SSO. Git, GitLab CI/CD, Copado, JIRA. On the AI side: Agentforce, Einstein and LLM prompt engineering. Also JavaScript, Java, SQL, HTML and CSS."},
- {q:"Do you write tests?",k:["test","coverage","quality","qa","uat"],a:"Yes. I write and maintain Apex test classes with 90%+ coverage, and I create test plans and SIT/UAT cases across Sales, Service and Experience Cloud."},
- {q:"Any research or ML background?",k:["research","ml","machine","paper","publish","cnn","retinopathy"],a:"I built a CNN on 11,208 EyePACS fundus images to classify diabetic retinopathy into three stages. It was published in IJIRT, Volume 10, Issue 12, May 2024."},
- {q:"How do I contact you?",k:["contact","email","reach","hire","connect"],a:"Email shamikadav@gmail.com or use the LinkedIn button at the bottom of this page."}
+ {c:"About me",q:"Tell me about yourself",k:["about yourself","yourself","introduce","who are you","tell me about"],a:"I'm Shamika, a Salesforce developer in Pune with two years of enterprise experience at Capgemini. I work across Service and Experience Cloud with Apex, LWC, Aura and Flows, own releases through Copado and GitLab, and I've built an AI-powered document feature with Agentforce. I also have a published machine learning research paper from my engineering degree."},
+ {c:"About me",q:"What do you do?",k:["what do you do","your job","current role","occupation","profession","work as"],a:"I'm a Salesforce developer at Capgemini. I take features from requirement analysis through design, build, testing and deployment on Service Cloud and Experience Cloud."},
+ {c:"About me",q:"What are your strengths?",k:["strength","good at","best at","strong point"],a:"Owning work end to end, from requirements to production release. I'm careful about quality, with Apex test coverage above 90%, and I document what I build with runbooks and knowledge articles so others can pick it up. I also work well with stakeholders, turning requirements into clear user stories and acceptance criteria."},
+ {c:"About me",q:"Where did you study?",k:["education","degree","college","university","cgpa","studied","study","qualification","btech","graduat"],a:"B.Tech in Electronics and Computer Engineering from MIT ADT University, Pune, with a CGPA of 8.15 (July 2020 to June 2024)."},
+ {c:"About me",q:"What are you learning now?",k:["learning","upskill","headless","mcp","currently"],a:"Salesforce Headless 360 and MCP: how Salesforce capabilities are exposed as APIs and tools so AI agents and applications like Claude can work with Salesforce."},
+ {c:"About me",q:"What role are you looking for?",k:["looking for","kind of role","type of role","next role","ideal","position"],a:"Salesforce developer roles on Service Cloud and Experience Cloud, ideally where I can keep building integrations and AI-enabled features."},
+ {c:"Skills",q:"What's your tech stack?",k:["stack","tech","technology","tools","languages","apex","lwc","flow"],a:"Apex, LWC, Aura, Visualforce, Flows, SOQL, Platform Events. REST and SOAP integrations, OAuth and SSO. Git, GitLab CI/CD, Copado, JIRA. On the AI side: Agentforce, Einstein and LLM prompt engineering. Also JavaScript, Java, SQL, HTML and CSS."},
+ {c:"Skills",q:"What's your strongest skill?",k:["strongest","best skill","expert","core skill","specialis"],a:"Apex and Lightning Web Components, along with Flows for automation. Those are what I use most day to day on Service and Experience Cloud."},
+ {c:"Skills",q:"What's your most interesting build?",k:["build","built","proud","project","interesting","document feature","llm"],a:"A new LWC feature that uses Agentforce, Einstein and LLM prompt engineering to extract data from documents, compare it, and show the result to users in a single view. It replaced a manual checking process."},
+ {c:"Skills",q:"Do you have AI experience?",k:["ai","agentforce","einstein","prompt","artificial","genai","gen ai"],a:"Yes. I hold the Salesforce AI Associate and Agentforce Specialist certifications, and I designed and built an LWC that uses Agentforce, Einstein and LLM prompt engineering to extract and compare data from documents."},
+ {c:"Skills",q:"Have you worked on integrations?",k:["integration","api","rest","soap","oauth","sso","single sign"],a:"Yes. I've worked on REST API integrations and have experience with SOAP, cross-org integrations, OAuth and Single Sign-On. I use Postman for testing."},
+ {c:"Skills",q:"Can you own a release?",k:["release","deploy","ci","cd","copado","gitlab","devops","pipeline","git"],a:"Yes. I own release management for Salesforce deployments: Git-based version control and CI/CD pipelines in Copado and GitLab, promoting changes through Development, UAT and Production."},
+ {c:"Skills",q:"How do you debug production issues?",k:["debug","bug","issue","defect","root","troubleshoot","fix","production","error"],a:"Debug logs and monitoring tools first, to find the real cause across Apex, Flows and data. If it needs R&D or Engineering, I escalate with clear reproduction steps so a patch can move quickly."},
+ {c:"Skills",q:"Do you write tests?",k:["test","coverage","quality","qa","uat","unit"],a:"Yes. I write and maintain Apex test classes with 90%+ coverage, and I create test plans and SIT/UAT cases across Sales, Service and Experience Cloud."},
+ {c:"Skills",q:"Which certifications do you have?",k:["certif","badge","credential","trailhead"],a:"Salesforce AI Associate, Agentforce Specialist, Platform Developer I and Administrator."},
+ {c:"Skills",q:"Any research or ML background?",k:["research","machine","paper","publish","cnn","retinopathy","ml"],a:"I built a CNN on 11,208 EyePACS fundus images to classify diabetic retinopathy into three stages. It was published in IJIRT, Volume 10, Issue 12, May 2024."},
+ {c:"HR",q:"Are you willing to relocate?",k:["relocat","move","bangalore","bengaluru","hyderabad","location","remote","hybrid","onsite","on-site"],a:"Yes. I'm based in Pune and open to relocating."},
+ {c:"HR",q:"What are your salary expectations?",k:["salary","ctc","compensation","pay","expect","package","lpa","budget"],a:"I'd like to understand the role, its scope and the team first, then discuss a figure that's fair for both sides. I'm happy to talk about it on a call."},
+ {c:"HR",q:"What's your notice period?",k:["notice","join","joining","start","available","availability","when can"],a:"My notice period is 90 days, and I'm open to discussing it."},
+ {c:"HR",q:"Why are you looking for a change?",k:["change","leaving","leave","switch","why are you looking","why look","reason"],a:"I'm looking for broader and larger-scale Salesforce work, with more exposure to integrations and AI-enabled solutions, and room to keep growing as an engineer."},
+ {c:"HR",q:"How do you work with teams?",k:["team","stakeholder","collaborat","agile","scrum","communicat","manager","conflict"],a:"I work with stakeholders, product owners and QA in Agile Scrum teams. I turn requirements into user stories and acceptance criteria, support sprint planning and UAT sign-off, and train end users after releases."},
+ {c:"HR",q:"Why should we hire you?",k:["hire you","why should","why you","fit","differentiat","stand out","unique"],a:"I can take a requirement and own it all the way to a tested, released solution, and I bring hands-on AI experience with Agentforce and LLM prompts that many developers at my level don't have yet. I'm also dependable on the less glamorous parts: testing, releases, documentation and supporting users after go-live."},
+ {c:"HR",q:"How do I contact you?",k:["contact","email","reach","connect","linkedin","phone","call"],a:"Email shamikadav@gmail.com or use the LinkedIn button at the top of this page."}
 ];
 var ans=$("#answer"),timer=null;
 function say(t){
   clearInterval(timer);ans.className="caret";ans.textContent="";
   if(reduce){ans.className="";ans.textContent=t;return}
-  var i=0;timer=setInterval(function(){ans.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(timer);ans.className=""}},14);
+  var i=0,st=t.length>160?2:1;
+  timer=setInterval(function(){i+=st;ans.textContent=t.slice(0,i);if(i>=t.length){clearInterval(timer);ans.className=""}},14);
 }
+function hit(s,w,k){return k.indexOf(" ")>-1?s.indexOf(k)>-1:w.some(function(x){return k.length<=3?x===k:x.indexOf(k)===0})}
 function ask(text){
-  var s=text.toLowerCase(),best=null,sc=0;
-  QA.forEach(function(x){var n=x.k.reduce(function(a,k){return a+(s.indexOf(k)>-1?1:0)},0);if(n>sc){sc=n;best=x}});
+  var s=text.toLowerCase(),w=s.match(/[a-z0-9\-]+/g)||[],best=null,sc=0;
+  QA.forEach(function(x){var n=x.k.reduce(function(a,k){return a+(hit(s,w,k)?1:0)},0);if(n>sc){sc=n;best=x}});
   say(best?best.a:"I don't have an answer for that one yet. Try one of the suggestions above, or email me at shamikadav@gmail.com and I'll reply personally.");
 }
-QA.slice(0,5).forEach(function(x){
-  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=x.q;
-  b.onclick=function(){$("#q").value=x.q;say(x.a)};$("#sugg").appendChild(b);
-});
+var CATS=["About me","Skills","HR"],cats=$("#cats"),sg=$("#sugg");
+function showCat(c){
+  [].forEach.call(cats.children,function(b){b.setAttribute("aria-pressed",b.textContent===c)});
+  sg.innerHTML="";
+  QA.filter(function(x){return x.c===c}).forEach(function(x){
+    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=x.q;
+    b.onclick=function(){$("#q").value=x.q;say(x.a)};sg.appendChild(b);
+  });
+}
+CATS.forEach(function(c){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;b.onclick=function(){showCat(c)};cats.appendChild(b)});
+showCat("About me");
 $("#go").onclick=function(){var v=$("#q").value.trim();if(v)ask(v)};
 $("#q").addEventListener("keydown",function(e){if(e.key==="Enter"){var v=this.value.trim();if(v)ask(v)}});
 
