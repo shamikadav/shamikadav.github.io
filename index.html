@@ -129,6 +129,16 @@ dialog::backdrop{background:rgba(10,10,20,.4);backdrop-filter:blur(6px)}
 .fd h3{font-size:21px;margin-bottom:8px;letter-spacing:-.01em}
 .fd p{margin:0;color:var(--muted)}
 .learn{display:inline-block;margin-top:14px;padding:7px 16px;border-radius:99px;font-size:14.5px;color:var(--muted)}
+.acc{margin-top:12px;border-radius:22px}
+.acc-h{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;cursor:pointer;color:var(--ink)}
+.acc-h:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:22px}
+.acc-h span{display:flex;flex-direction:column;gap:2px}
+.acc-h b{font-weight:500;font-size:19px;letter-spacing:-.02em}
+.acc-h small{color:var(--muted);font-size:15px;line-height:1.4}
+.chev{flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .25s;margin:-4px 4px 0 0}
+.acc-h[aria-expanded="true"] .chev{transform:rotate(-135deg);margin-top:4px}
+.acc-b{padding:4px 22px 22px}
+@media (max-width:720px){.acc-h{padding:16px}.acc-b{padding:2px 12px 16px}}
 @media (max-width:720px){.flow{grid-template-columns:1fr}.fd{position:static;order:-1}.glance .stat:last-child{grid-column:1/-1}}
 @media (max-width:720px){.explorer{grid-template-columns:1fr}.tabs{flex-direction:row;overflow-x:auto;padding-bottom:4px}.tab{white-space:nowrap}.tab:hover{transform:none}.hero{padding-top:20px}
 header{position:static;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:4px 2px;margin-top:8px}
@@ -148,7 +158,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
 <div class="wrap">
 <header>
   <a id="logo" href="#" aria-label="Back to top"><svg viewBox="0 0 64 44" width="50" height="34" aria-hidden="true" focusable="false"><defs><linearGradient id="lgc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:hsl(var(--lh,215) 90% 60%)"/><stop offset="1" style="stop-color:hsl(calc(var(--lh,215) + 45) 88% 68%)"/></linearGradient></defs><g fill="url(#lgc)"><circle cx="18" cy="27" r="11"/><circle cx="29" cy="17" r="12"/><circle cx="44" cy="19" r="10"/><circle cx="50" cy="29" r="9"/><rect x="14" y="26" width="38" height="12" rx="6"/></g><text x="32" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="'Helvetica Neue',Inter,system-ui,-apple-system,sans-serif" letter-spacing=".3">SK</text></svg></a>
-  <nav class="links" aria-label="Sections"><a href="#case">Case<span class="x"> study</span></a><a href="#skills">Skills</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav class="links" aria-label="Sections"><a href="#case">Projects</a><a href="#skills">Skills</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <button id="theme" type="button" aria-label="Switch to dark mode"></button>
 </header>
 <main>
@@ -168,18 +178,9 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
 <div class="learn glass">Currently learning: Salesforce Headless 360 and MCP</div>
 
 <section id="case">
-  <h2>Case study: AI document review</h2>
-  <p class="sub">A Service Cloud feature that reads supporting documents with AI and helps decide how each case is handled.</p>
-  <div class="three">
-    <div class="card glass"><h3>The problem</h3><p>Requests arrived by email with supporting documents, and every one was checked manually: do the details match, is the authorisation valid, does the signature agree.</p></div>
-    <div class="card glass"><h3>What I built</h3><p>A Lightning Web Component backed by Apex that guides the user through the form and upload, then shows AI-extracted results with confidence scores in one view.</p></div>
-    <div class="card glass"><h3>The outcome</h3><p>Replaced a fully manual check. Reviewers now see everything on one screen, and business rules route each case to automatic or manual processing. It also saved roughly 8 to 10 hours of build effort.</p></div>
-  </div>
-  <div class="flow">
-    <div class="fl" id="fl" role="group" aria-label="Flow steps"></div>
-    <div class="fd glass" id="fd" aria-live="polite"></div>
-  </div>
-  <div class="tags" style="margin-top:16px"><span class="tag">LWC</span><span class="tag">Apex</span><span class="tag">Email-to-Case</span><span class="tag">Agentforce</span><span class="tag">Einstein</span><span class="tag">LLM prompt engineering</span></div>
+  <h2>Projects</h2>
+  <p class="sub" id="cgen" style="margin:10px 0 0">Selected work from my two years at Capgemini across Service Cloud and Experience Cloud, from AI-assisted document review to large-file handling and event-driven partner workflows. Open a project to see how it works.</p>
+  <div id="cacc" style="margin-top:8px"></div>
 </section>
 
 <section id="skills">
@@ -222,7 +223,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
   <p>Salesforce Developer, Pune. shamikadav@gmail.com</p>
   <h4>Capgemini, Sr. Analyst | Senior Software Engineer</h4>
   <p>Sept 2024 to present</p>
-  <ul style="margin-top:8px"><li>End-to-end Salesforce delivery on Service and Experience Cloud</li><li>LLM-powered document feature built with Agentforce and Einstein</li><li>Release management with Copado and GitLab CI/CD</li><li>Apex test classes with 90%+ coverage, SIT and UAT test cases</li></ul>
+  <ul style="margin-top:8px"><li>End-to-end Salesforce delivery on Service and Experience Cloud</li><li>LLM-powered document feature built with Agentforce and Einstein</li><li>Resolved a multi-part production issue in a partner-facing Service Cloud workspace, including raising the document size limit from 6 MB to 25 MB and moving large files to AWS S3 pre-signed URLs</li><li>Release management with Copado and GitLab CI/CD</li><li>Apex test classes with 90%+ coverage, SIT and UAT test cases</li></ul>
   <h4>Education</h4><p>B.Tech, Electronics and Computer Engineering, MIT ADT University. CGPA 8.15.</p>
   <h4>Certifications</h4><p>AI Associate, Agentforce Specialist, Platform Developer I, Administrator</p>
   <div class="btns"><a class="btn p" href="Shamika_Kadav_Resume.pdf" download id="rdl">Download PDF</a><button class="btn" id="rclose" type="button">Close</button></div>
@@ -375,29 +376,38 @@ var rs=$("#rs");
 $("#rclose").onclick=function(){rs.close()};
 rs.addEventListener("click",function(e){if(e.target===rs)rs.close()});
 
-/* case study flow */
-var F=[
- ["Request arrives","The requester opens the request form sent to them by email, which opens a case in Salesforce.","Email-to-Case"],
- ["Confidence scores load","As the form opens, Apex loads the AI confidence scores so the interface knows how much to trust each extracted detail.","Apex"],
- ["Form and upload","The user completes the form and uploads their supporting documents.","LWC"],
- ["Validate and submit","The component checks the input before anything is saved, then hands the data to Apex.","LWC, Apex"],
- ["Case and files saved","Apex creates the case form record and stores the uploaded documents against it.","Apex"],
- ["AI processing","The AI service reads the documents and writes its results back into a custom Salesforce object.","Agentforce, Einstein, LLM prompts"],
- ["One combined view","The component shows document confidence, the extracted details, match results and a signature comparison on one screen.","LWC"],
- ["Manual or automatic","Business rules in the component decide whether the case can be processed automatically or needs a person, and update the case to match.","LWC, Apex"]
-];
-var fl=$("#fl");
-function fshow(i){
-  [].forEach.call(fl.querySelectorAll(".fn"),function(b,j){b.setAttribute("aria-pressed",j===i)});
-  var f=F[i];
-  $("#fd").innerHTML="<div class='step-n'>Step "+(i+1)+" of "+F.length+"</div><h3>"+f[0]+"</h3><p>"+f[1]+"</p><div class='tags'><span class='tag'>"+f[2]+"</span></div>";
+/* projects */
+var CASES=[{"t": "AI document review", "sub": "A Service Cloud feature that reads supporting documents with AI and helps decide how each case is handled.", "cards": [["The problem", "Requests arrived by email with supporting documents, and every one was checked manually: do the details match, is the authorisation valid, does the signature agree."], ["What I built", "A Lightning Web Component backed by Apex that guides the user through the form and upload, then shows AI-extracted results with confidence scores in one view."], ["The outcome", "Replaced a fully manual check. Reviewers now see everything on one screen, and business rules route each case to automatic or manual processing. It also saved roughly 8 to 10 hours of build effort."]], "steps": [["Request arrives", "The requester opens the request form sent to them by email, which opens a case in Salesforce.", "Email-to-Case"], ["Confidence scores load", "As the form opens, Apex loads the AI confidence scores so the interface knows how much to trust each extracted detail.", "Apex"], ["Form and upload", "The user completes the form and uploads their supporting documents.", "LWC"], ["Validate and submit", "The component checks the input before anything is saved, then hands the data to Apex.", "LWC, Apex"], ["Case and files saved", "Apex creates the case form record and stores the uploaded documents against it.", "Apex"], ["AI processing", "The AI service reads the documents and writes its results back into a custom Salesforce object.", "Agentforce, Einstein, LLM prompts"], ["One combined view", "The component shows document confidence, the extracted details, match results and a signature comparison on one screen.", "LWC"], ["Manual or automatic", "Business rules in the component decide whether the case can be processed automatically or needs a person, and update the case to match.", "LWC, Apex"]], "tags": ["LWC", "Apex", "Email-to-Case", "Agentforce", "Einstein", "LLM prompt engineering"]}, {"t": "Document handling", "sub": "Making large documents reliable in a partner-facing Service Cloud workspace, alongside fixes for case visibility and automation.", "cards": [["The problem", "Large documents failed with a raw technical error, cases disappeared from partners' views, and some automation touched the wrong cases or left details out of date."], ["What I did", "Traced each issue to its cause across Apex, Flows and file handling, then shipped fixes, including AWS S3 pre-signed URLs for large files, with Apex tests, working with engineering and the business."], ["The outcome", "The document size limit rose from 6 MB to 25 MB with a clear message in both supported languages, large documents open without errors, and partners see their cases again."]], "steps": [["Issues reported", "Partners reported several problems at once: large documents failing, cases missing from their view, closure automation affecting the wrong cases, and case details not refreshing.", "Service Cloud"], ["Large files traced", "Fetching the content of very large files inside Apex pushed the transaction past the platform's heap memory limit. The business also found real documents larger than the old limit.", "Apex, Governor limits"], ["Document access redesigned", "Large files are served through a time-limited AWS S3 pre-signed URL, agreed with engineering, so Apex no longer handles the file content. I updated the Apex and file-preview components to use the right URL and Salesforce's native file preview, which avoids browser restrictions.", "Apex, LWC, AWS S3"], ["Trade-offs agreed", "With this approach auto-download is not possible, and the file name comes from a unique identifier that users can change when saving. The business signed off on both.", "Communication"], ["Missing cases restored", "Apex now recovers missing contract and partner links from the related record, so cases stay visible to the partner. I added tests to protect the behaviour.", "Apex, Tests"], ["Safer automation", "The closure flow now checks the case record type first, so closing a contract only updates relevant cases. The data-mapping flow checks that a partner is populated before applying partner updates, which fixes details that did not refresh.", "Flows"], ["Verified across environments", "Behaviour was checked in UAT and compared with Production, including how file names are displayed, before release.", "UAT, Production"]], "tags": ["Apex", "LWC", "Flows", "Governor limits", "AWS S3 pre-signed URLs", "UAT"]}, {"t": "Contract-end workspace", "sub": "An event-driven, partner-facing Service Cloud workspace that manages the end of a contract, from the first event to case closure.", "cards": [["The context", "A partner-facing Service Cloud workspace for contracts, cases and documents, including the journey that begins when a contract reaches its end."], ["Why this design", "LWCs give partners a focused interface, Apex handles complex matching and integration, platform events decouple the systems, Flows keep business automation visible, and custom metadata keeps settings out of code."], ["My contribution", "I maintained and extended it: fixes for case visibility and contract linking in Apex, a safer closure flow, a repaired data-mapping flow and better document previews, each backed by Apex tests."]], "steps": [["Event arrives", "An incoming platform event carries the contract-end data. Apex finds or creates the contract and creates or updates its end-of-contract record.", "Platform events, Apex"], ["Case created", "A trigger creates a linked case, initially ready to be assigned.", "Apex trigger"], ["Partners work the queue", "Partners use an LWC to view, filter and assign work, while Apex retrieves the relevant contracts and cases.", "LWC, Apex"], ["Flows run the lifecycle", "Flows manage case statuses, notifications and closure when a contract closes.", "Flows"], ["Return processing", "For returns, Apex publishes calculation or invoice requests and processes the responses asynchronously.", "Apex, Async processing"]], "tags": ["Platform events", "Apex", "LWC", "Flows", "Custom metadata", "Triggers"]}];
+var SHORT=["Reads supporting documents with AI and routes each case","Reliable large-file access with AWS S3 pre-signed URLs","An event-driven partner workspace, from first event to closure"];
+var cacc=$("#cacc"),accs=[];
+function buildCase(c,body){
+  body.innerHTML="<p class='sub' style='margin:0 0 16px'>"+c.sub+"</p><div class='three'>"+c.cards.map(function(x){return"<div class='card glass'><h3>"+x[0]+"</h3><p>"+x[1]+"</p></div>"}).join("")+"</div><div class='flow'><div class='fl' role='group' aria-label='Steps'></div><div class='fd glass' aria-live='polite'></div></div><div class='tags' style='margin-top:16px'>"+c.tags.map(function(t){return"<span class='tag'>"+t+"</span>"}).join("")+"</div>";
+  var fl=body.querySelector(".fl"),fd=body.querySelector(".fd");
+  function show(i){
+    [].forEach.call(fl.querySelectorAll(".fn"),function(b,j){b.setAttribute("aria-pressed",j===i)});
+    var f=c.steps[i];
+    fd.innerHTML="<div class='step-n'>Step "+(i+1)+" of "+c.steps.length+"</div><h3>"+f[0]+"</h3><p>"+f[1]+"</p><div class='tags'><span class='tag'>"+f[2]+"</span></div>";
+  }
+  c.steps.forEach(function(f,i){
+    if(i){var d=document.createElement("div");d.className="fc";fl.appendChild(d)}
+    var b=document.createElement("button");b.type="button";b.className="fn";b.innerHTML="<i>"+(i+1)+"</i><span>"+f[0]+"</span>";
+    b.onclick=function(){show(i)};fl.appendChild(b);
+  });
+  show(0);
 }
-F.forEach(function(f,i){
-  if(i){var c=document.createElement("div");c.className="fc";fl.appendChild(c)}
-  var b=document.createElement("button");b.type="button";b.className="fn";b.innerHTML="<i>"+(i+1)+"</i><span>"+f[0]+"</span>";
-  b.onclick=function(){fshow(i)};fl.appendChild(b);
+CASES.forEach(function(c,i){
+  var item=document.createElement("div");item.className="acc glass";
+  var h=document.createElement("button");h.type="button";h.className="acc-h";h.setAttribute("aria-expanded","false");
+  h.innerHTML="<span><b>"+c.t+"</b><small>"+SHORT[i]+"</small></span><i class='chev' aria-hidden='true'></i>";
+  var body=document.createElement("div");body.className="acc-b";body.hidden=true;
+  buildCase(c,body);
+  h.onclick=function(){
+    var was=h.getAttribute("aria-expanded")==="true";
+    accs.forEach(function(a){a.h.setAttribute("aria-expanded","false");a.b.hidden=true});
+    if(!was){h.setAttribute("aria-expanded","true");body.hidden=false;setTimeout(function(){item.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})},60)}
+  };
+  accs.push({h:h,b:body});item.appendChild(h);item.appendChild(body);cacc.appendChild(item);
 });
-fshow(0);
 
 var secs=["case","skills","process","about","contact"].map(function(i){return document.getElementById(i)});
 var lk=[].slice.call(document.querySelectorAll(".links a")),lastOn=-2;
