@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Shamika Kadav – Salesforce Developer</title>
-<meta name="claude:search" content="Personal portfolio of Shamika Kadav, a Salesforce developer in Pune working with Apex, LWC, Flows and Agentforce. Liquid glass design with colour orbs that follow the cursor and shift as you scroll. Visitors can ask a question box about her work and explore each skill with the work behind it.">
 <meta name="description" content="Shamika Kadav, Salesforce Developer in Pune. Apex, LWC, Flows, Agentforce, CI/CD and AI-enabled Salesforce solutions.">
 <meta property="og:title" content="Shamika Kadav | Salesforce Developer">
 <meta property="og:description" content="Salesforce Developer in Pune. Apex, LWC, Flows, Agentforce and release management.">
@@ -343,7 +342,7 @@ var tabs=$("#tabs"),panel=$("#panel");
 function show(i){
   var k=K[i];
   [].forEach.call(tabs.children,function(b,j){b.setAttribute("aria-selected",j===i)});
-  panel.innerHTML="<h3>"+k.n+"</h3><p class='lead'>"+k.l+"</p>"+(KS[i]?"<div class='skstat'><b>"+KS[i][0]+"</b><span>"+KS[i][1]+"</span></div>":"")+k.w.map(function(w){return"<div class='work'><b>"+w[0]+"</b><span>"+w[1]+"</span></div>"}).join("")+"<div class='tags'>"+k.g.map(function(g){return"<span class='tag'>"+g+"</span>"}).join("")+"</div>";
+  panel.innerHTML="<h3>"+k.n+"</h3><p class='lead'>"+k.l+"</p>"+k.w.map(function(w){return"<div class='work'><b>"+w[0]+"</b><span>"+w[1]+"</span></div>"}).join("")+"<div class='tags'>"+k.g.map(function(g){return"<span class='tag'>"+g+"</span>"}).join("")+"</div>";
 }
 K.forEach(function(k,i){
   var b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.textContent=k.n;
